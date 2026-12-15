@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TubeVault — Export YouTube Transcripts, SRT, VTT &amp; Obsidian Notes</title>
-  <meta name="description" content="Extract YouTube video transcripts and subtitles 100% locally to TXT, AI Summary Prompts, SRT, VTT, Obsidian Markdown, and JSON. Zero paywalls, zero subscriptions. By ErAI Studio." />
+  <title>TubeVault — Free Local YouTube Transcript, SRT, VTT &amp; Obsidian Exporter</title>
+  <meta name="description" content="Extract YouTube video transcripts and subtitles 100% locally and 100% free to TXT, AI Summary Prompts, SRT, VTT, Obsidian Markdown, and JSON. Zero paywalls, zero subscriptions. By ErAI Studio." />
   <link rel="icon" type="image/png" href="assets/icon128.png" />
   <style>
-    :root { --bg:#0b1120; --surface:#111827; --border:#263248; --text:#f1f5f9; --muted:#94a3b8; --red:#ef4444; --amber:#f59e0b; --green:#10b981; }
+    :root { --bg:#0b1120; --surface:#111827; --border:#263248; --text:#f1f5f9; --muted:#94a3b8; --red:#ef4444; --green:#10b981; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; line-height:1.6; }
     a { color:#fca5a5; text-decoration:none; }
@@ -20,12 +20,12 @@
     .nav-links { display:flex; gap:22px; font-size:14px; }
     .nav-links a { color:var(--muted); }
     .hero { padding:68px 0 48px; text-align:center; }
-    .pill { display:inline-flex; padding:6px 14px; border-radius:999px; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.38); color:#fca5a5; font-size:13px; font-weight:600; margin-bottom:20px; }
+    .pill { display:inline-flex; padding:6px 14px; border-radius:999px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.42); color:#6ee7b7; font-size:13px; font-weight:700; margin-bottom:20px; }
     h1 { font-size:clamp(32px,5vw,52px); font-weight:800; line-height:1.12; max-width:800px; margin:0 auto 18px; color:#fff; }
     .hero-sub { font-size:18px; color:var(--muted); max-width:660px; margin:0 auto 30px; }
     .cta-row { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-bottom:44px; }
     .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 24px; border-radius:10px; font-weight:700; font-size:15px; text-decoration:none !important; }
-    .btn-pro { background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%); color:#0b1120; }
+    .btn-primary { background:#ef4444; color:#fff; }
     .btn-outline { background:var(--surface); border:1px solid var(--border); color:var(--text); }
     .hero-img-wrap { border-radius:16px; overflow:hidden; border:1px solid var(--border); box-shadow:0 24px 60px rgba(0,0,0,0.55); }
     .hero-img-wrap img { display:block; width:100%; height:auto; }
@@ -36,18 +36,12 @@
     .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; }
     .card h3 { font-size:17px; font-weight:700; margin-bottom:8px; color:#fff; }
     .card p { font-size:14px; color:var(--muted); }
-    .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px; max-width:780px; margin:0 auto; }
-    .price-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; display:flex; flex-direction:column; gap:14px; }
-    .price-card.featured { border-color:rgba(245,158,11,0.6); background:linear-gradient(180deg,rgba(245,158,11,0.08) 0%,var(--surface) 45%); }
-    .price-tier { font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#fca5a5; }
-    .price-card.featured .price-tier { color:#fbbf24; }
-    .price-amount { font-size:38px; font-weight:800; color:#fff; }
-    .price-amount span { font-size:15px; font-weight:500; color:var(--muted); }
-    .check-list { list-style:none; display:flex; flex-direction:column; gap:9px; font-size:14px; color:#e2e8f0; margin-bottom:10px; }
-    .check-list li::before { content:"✓ "; color:var(--green); font-weight:800; }
+    .free-banner { max-width:740px; margin:0 auto; background:var(--surface); border:1px solid rgba(16,185,129,0.45); border-radius:16px; padding:30px; text-align:center; }
+    .free-banner h3 { font-size:24px; color:#6ee7b7; margin-bottom:10px; }
+    .free-banner p { color:var(--muted); margin-bottom:20px; }
     footer { border-top:1px solid var(--border); padding:32px 0; margin-top:24px; color:var(--muted); font-size:13.5px; }
     .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
-    .footer-links { display:flex; gap:20px; }
+    .footer-links { display:flex; gap:20px; align-items:center; }
   </style>
 </head>
 <body>
@@ -59,7 +53,7 @@
       </a>
       <div class="nav-links">
         <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#erai-suite">ErAI Studio Suite</a>
         <a href="privacy.html">Privacy Policy</a>
       </div>
     </div>
@@ -67,20 +61,17 @@
 
   <main class="container">
     <header class="hero">
-      <div class="pill">100% Local in Browser • Zero Login • Zero Rating Gates</div>
+      <div class="pill">100% Free Forever • 100% Local in Browser • Zero Login • Zero Tracking</div>
       <h1>Export YouTube Transcripts &amp; Subtitles in One Click.</h1>
       <p class="hero-sub">
-        Copy clean YouTube transcripts or AI Summary Prompts free forever — or export standards-compliant <code>.srt</code>, <code>.vtt</code>, Obsidian Markdown with clickable timestamps, and JSON locally.
+        Copy clean YouTube transcripts, AI Summary Prompts, <code>.srt</code>, <code>.vtt</code>, Obsidian Markdown with clickable timestamps, and JSON — completely locally and completely free.
       </p>
       <div class="cta-row">
-        <a class="btn btn-pro" style="background: #ef4444; color: #fff;" href="https://microsoftedge.microsoft.com/addons/detail/gahkleboekppenanpfgehlcjkcgpojpg" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/gahkleboekppenanpfgehlcjkcgpojpg" target="_blank" rel="noopener noreferrer">
           Add to Edge — Free
         </a>
         <a class="btn btn-outline" href="https://addons.mozilla.org/en-US/firefox/addon/tubevault-youtube-transcript/" target="_blank" rel="noopener noreferrer">
           Add to Firefox — Free
-        </a>
-        <a class="btn btn-pro" href="https://buy.polar.sh/polar_cl_UdnkDjt7ZParWzBaxKtc0CmtbEK7ooU6jB4cA0Jn9Cc" target="_blank" rel="noopener noreferrer">
-          Get TubeVault Pro — $12.99 One-Time
         </a>
       </div>
       <div class="hero-img-wrap">
@@ -89,8 +80,8 @@
     </header>
 
     <section id="features">
-      <h2>Built for Researchers, Video Editors &amp; Students</h2>
-      <p class="section-sub">No bloated overlays covering the YouTube player, no rating gates, and no recurring subscriptions.</p>
+      <h2>All Formats Included — 100% Free &amp; Local</h2>
+      <p class="section-sub">No bloated overlays covering the YouTube player, no paywalls, and zero cloud servers.</p>
       <div class="grid">
         <div class="card">
           <h3>Multi-Language Track Switcher</h3>
@@ -101,7 +92,7 @@
           <p>Copy a structured prompt + full timestamped transcript ready to paste directly into ChatGPT, Claude, or Gemini.</p>
         </div>
         <div class="card">
-          <h3>Pro SRT &amp; WebVTT Subtitles</h3>
+          <h3>SRT &amp; WebVTT Subtitles</h3>
           <p>Export standards-compliant <code>.srt</code> and <code>.vtt</code> subtitle files ready for Premiere Pro, CapCut, and DaVinci Resolve.</p>
         </div>
         <div class="card">
@@ -119,41 +110,13 @@
       </div>
     </section>
 
-    <section id="pricing">
-      <h2>One-Time Pricing. Zero Subscriptions.</h2>
-      <p class="section-sub">Clean TXT, clipboard copy, and AI summary prompts are free forever. Unlock SRT, VTT, Obsidian &amp; JSON once.</p>
-      <div class="pricing-grid">
-        <div class="price-card">
-          <div class="price-tier">Free Forever</div>
-          <div class="price-amount">$0 <span>/ forever</span></div>
-          <ul class="check-list">
-            <li>1-click Copy Transcript (with or without timestamps)</li>
-            <li>Download clean <code>.txt</code> transcript files</li>
-            <li>1-click Copy AI Summary Prompt (ChatGPT / Claude / Gemini)</li>
-            <li>Multi-language caption selector &amp; instant search</li>
-          </ul>
-          <div style="display:flex;gap:10px;margin-top:auto;">
-            <a class="btn btn-outline" style="flex:1;" href="https://microsoftedge.microsoft.com/addons/detail/gahkleboekppenanpfgehlcjkcgpojpg" target="_blank" rel="noopener noreferrer">
-              Add to Edge
-            </a>
-            <a class="btn btn-outline" style="flex:1;" href="https://addons.mozilla.org/en-US/firefox/addon/tubevault-youtube-transcript/" target="_blank" rel="noopener noreferrer">
-              Add to Firefox
-            </a>
-          </div>
-        </div>
-        <div class="price-card featured">
-          <div class="price-tier">TubeVault Pro</div>
-          <div class="price-amount">$12.99 <span>one-time</span></div>
-          <ul class="check-list">
-            <li><strong>SubRip (<code>.srt</code>) &amp; WebVTT (<code>.vtt</code>)</strong> subtitles</li>
-            <li><strong>Obsidian / Markdown</strong> with YAML &amp; clickable timestamps</li>
-            <li><strong>Structured JSON</strong> export for RAG &amp; developer archives</li>
-            <li><strong>Export Keyword-Filtered Clips</strong></li>
-            <li>Lifetime license for up to 5 browsers (via Polar.sh)</li>
-          </ul>
-          <a class="btn btn-pro" href="https://buy.polar.sh/polar_cl_UdnkDjt7ZParWzBaxKtc0CmtbEK7ooU6jB4cA0Jn9Cc" target="_blank" rel="noopener noreferrer">
-            Buy Lifetime License — $12.99
-          </a>
+    <section>
+      <div class="free-banner">
+        <h3>100% Free Forever</h3>
+        <p>TubeVault is offered completely free as a community tool by ErAI Studio — zero paywalls, zero subscriptions, zero accounts, and zero external network requests.</p>
+        <div class="cta-row" style="margin-bottom:0;">
+          <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/gahkleboekppenanpfgehlcjkcgpojpg" target="_blank" rel="noopener noreferrer">Install for Microsoft Edge</a>
+          <a class="btn btn-outline" href="https://addons.mozilla.org/en-US/firefox/addon/tubevault-youtube-transcript/" target="_blank" rel="noopener noreferrer">Install for Firefox</a>
         </div>
       </div>
     </section>
@@ -168,6 +131,7 @@
         <a class="card" href="https://eraytufekci.github.io/tablevault/" style="display:block;text-decoration:none;"><h3 style="margin-bottom:6px;">TableVault &rarr;</h3><p style="margin:0;">Extract any webpage HTML or ARIA table into styled Excel (.xlsx), CSV &amp; JSON.</p></a>
         <a class="card" href="https://eraytufekci.github.io/tabvault/" style="display:block;text-decoration:none;"><h3 style="margin-bottom:6px;">TabVault &rarr;</h3><p style="margin:0;">Save, restore &amp; auto-backup browser tab sessions to Excel (.xlsx), CSV, Markdown &amp; JSON.</p></a>
         <a class="card" href="https://eraytufekci.github.io/pdfvault/" style="display:block;text-decoration:none;"><h3 style="margin-bottom:6px;">PDFVault &rarr;</h3><p style="margin:0;">Merge, split, rotate, watermark &amp; scrub PDF metadata 100% offline in your browser.</p></a>
+        <a class="card" href="https://eraytufekci.github.io/themescout/" style="display:block;text-decoration:none;"><h3 style="margin-bottom:6px;">ThemeScout &rarr;</h3><p style="margin:0;">Fast local code search across Shopify Liquid, CSS, JS &amp; JSON theme files.</p></a>
       </div>
     </section>
   </main>
@@ -175,9 +139,8 @@
   <footer>
     <div class="container footer-inner">
       <div>&copy; 2026 ErAI Studio — TubeVault</div>
-      <div class="footer-links" style="align-items: center;">
+      <div class="footer-links">
         <a href="privacy.html">Privacy Policy</a>
-        <a href="https://buy.polar.sh/polar_cl_UdnkDjt7ZParWzBaxKtc0CmtbEK7ooU6jB4cA0Jn9Cc" target="_blank" rel="noopener noreferrer">Buy Pro</a>
         <a href="https://github.com/eraytufekci/tubevault" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.saashub.com/tubevault-transcript-extractor?utm_source=badge&utm_campaign=badge&utm_content=tubevault-transcript-extractor&badge_variant=color&badge_kind=approved" target="_blank" rel="noopener noreferrer"><img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="TubeVault Approved on SaaSHub" style="height: 28px; display: block;" /></a>
       </div>
